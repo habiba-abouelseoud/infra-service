@@ -18,3 +18,7 @@ def create_order(order: Order):
     response = requests.post(settings.payment_url, json=order.model_dump())
     response.raise_for_status()
     return {"order_id": order.order_id, "status": "paid"}
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
